@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Input Project · Beta Fish</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/pages/input-project.js"></script>
+</head>
+<body data-page="input-project">
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <h1>Input Project</h1>
+    <p class="sub">Tambah jadwal project baru</p>
+    <div id="notice" aria-live="polite"></div>
+    <section class="card" id="content">
+      <form id="project-form" class="fg" novalidate>
+        <label>Nama project
+          <input type="text" name="name" required maxlength="200">
+        </label>
+        <label>Catatan <span class="hint">(opsional)</span>
+          <textarea name="description" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label>Tanggal mulai <span class="hint">(opsional)</span>
+          <input type="date" name="start_date">
+        </label>
+        <label>Deadline
+          <input type="date" name="deadline" required>
+        </label>
+        <label>Progres saat ini (%)
+          <input type="number" name="progress" min="0" max="100" step="1" value="0" inputmode="numeric">
+        </label>
+        <button type="submit">Simpan project</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

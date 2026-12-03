@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>To do List · Beta Fish</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/pages/todo.js"></script>
+</head>
+<body data-page="todo">
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <h1>To do List</h1>
+    <p class="sub">Semua tugas yang perlu dilakukan</p>
+    <div id="notice" aria-live="polite"></div>
+    <section class="card" id="content">
+      <div class="ch">
+        <h2>Semua tugas</h2>
+        <a class="btn" href="/input-todo">+ Tambah tugas</a>
+      </div>
+      <div id="list"><p class="loading">Memuat...</p></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beta Fish</title>
+<style>
+:root{--bg:#ffeceb;--card:#fff;--line:#f0d5d3;--tx:#1c2433;--mu:#6b6f80;--ac:#2a5fb5;--acs:#dbe6f7;--wa:#ff842b;--ws:#ffe3d0;--er:#dc2626;--sb:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;min-height:100vh}
+aside{width:230px;background:var(--sb);border-right:3px solid var(--wa);padding:20px 14px;position:sticky;top:0;height:100vh;flex:none}
+.logo{font-weight:700;font-size:17px;padding:0 10px 18px;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px var(--ws)}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--mu);text-decoration:none;font-weight:500;margin-bottom:4px}
+nav a:hover{background:var(--ws)}nav a.on{background:var(--ws);color:var(--tx);font-weight:700;box-shadow:inset 4px 0 0 var(--wa)}
+main{flex:1;min-width:0;padding:28px;max-width:1100px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--wa);border-radius:14px;padding:18px;margin-bottom:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.ch h2{font-size:16px;margin:0}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--acs);color:var(--ac);white-space:nowrap}
+.pill.w{background:transparent;border:1px solid var(--wa);color:var(--wa)}.pill.e{background:transparent;border:1px solid var(--er);color:var(--er)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--wa);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--mu);font-size:12px}
+.beats{display:flex;gap:3px;margin-bottom:12px}.beats i{flex:1;height:26px;border-radius:4px;background:var(--line);max-width:22px}.beats i.d{background:var(--ac)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}.row .t{flex:1;min-width:0}.row small{color:var(--mu);display:block}
+.row.done .t b{text-decoration:line-through;color:var(--mu)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ac)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar div{height:100%;background:var(--ac)}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+input[type=text],input[type=number],input[type=date],select{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
+button.x{background:transparent;color:var(--mu);padding:4px 8px}button.x:hover{color:var(--er)}
+button.s{background:var(--acs);color:var(--ac);padding:4px 12px;font-size:12px}
+.empty{color:var(--mu);padding:14px 0;text-align:center}
+.more{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600}
+h1::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--wa);margin-top:6px}
+.grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wa);padding:16px 12px 6px}
+a.btn{display:inline-block;background:var(--wa);color:#1c2433;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px}
+form.fg{flex-direction:column;gap:14px;max-width:560px}
+form.fg label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px}
+form.fg label.ck{flex-direction:row;align-items:center}
+form.fg button{align-self:flex-start;background:var(--wa);color:#1c2433}
+textarea{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
+@media(max-width:800px){.grp{display:none}}
+@media(max-width:800px){body{flex-direction:column}aside{width:100%;height:auto;position:static;padding:10px;border:0;border-bottom:1px solid var(--line)}.logo{padding-bottom:8px}nav{display:flex;gap:4px;overflow-x:auto}nav a{white-space:nowrap;margin:0}main{padding:16px}.stats{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+</style></head><body>
+<aside><div class="logo"><span class="dot"></span>Beta Fish</div><nav id="nav"></nav></aside>
+<main id="app"></main>
+<script>
+const K="dash-pribadi-v1",$=s=>document.querySelector(s);
+const iso=d=>d.toISOString().slice(0,10),add=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rp=n=>"Rp "+Number(n).toLocaleString("id-ID"),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ST=["Menunggu","Dikerjakan","Selesai"];
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S={todos:[{id:"a1",t:"Kerjakan latihan Python perulangan for",today:1,done:0},{id:"a2",t:"Rapikan CV untuk wawancara",today:1,done:1},{id:"a3",t:"Baca materi pengantar sistem informasi",today:1,done:0}],
+projects:[{id:"p1",n:"Website Pribadi",due:add(5),pg:60},{id:"p2",n:"Tugas Kelompok Matkul",due:add(12),pg:25}],
+expenses:[{id:"e1",n:"Makan siang",a:25000,c:"Makan",d:iso(new Date())},{id:"e2",n:"Kuota internet",a:60000,c:"Kebutuhan",d:iso(new Date())}],
+materi:[{id:"m1",mk:"Algoritma",tp:"Perulangan dan fungsi",s:0},{id:"m2",mk:"Sistem Informasi",tp:"Pengenalan sistem",s:1},{id:"m3",mk:"Basis Data",tp:"Pengantar ERD",s:0}]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const days=d=>Math.ceil((new Date(d)-new Date(iso(new Date())))/864e5);
+const dl=d=>{const n=days(d);return n<0?["Lewat "+(-n)+" hari","e"]:n==0?["Hari ini","w"]:n<=3?[n+" hari lagi","w"]:[n+" hari lagi",""]};
+const empty=t=>`<div class="empty">${t}</div>`;
+const todoRow=t=>`<div class="row ${t.done?"done":""}"><input type="checkbox" data-a="tg" data-i="${t.id}" ${t.done?"checked":""}><div class="t"><b>${esc(t.t)}</b><small>${[t.prio,t.note,t.today?"":"Bukan agenda hari ini"].filter(Boolean).map(esc).join(" · ")}</small></div><button class="x" data-a="del" data-l="todos" data-i="${t.id}">✕</button></div>`;
+const matRow=(m,btn)=>`<div class="row"><div class="t"><b>${esc(m.mk)}</b><small>${esc(m.tp)}${m.due?" · Tenggat "+m.due:""}${m.note?" · "+esc(m.note):""}</small></div><span class="pill ${m.s?"":"w"}">${ST[m.s]}</span>${btn?`<button class="s" data-a="cy" data-i="${m.id}">Ubah status</button><button class="x" data-a="del" data-l="materi" data-i="${m.id}">✕</button>`:""}</div>`;
+const prjRow=(p,btn)=>{const[l,c]=dl(p.due);return `<div class="row"><div class="t"><b>${esc(p.n)}</b><small>${p.start?"Mulai "+p.start+" · ":""}Deadline ${p.due} · ${p.pg}%${p.desc?" · "+esc(p.desc):""}</small><div class="bar"><div style="width:${p.pg}%"></div></div></div><span class="pill ${c}">${l}</span>${btn?`<button class="x" data-a="del" data-l="projects" data-i="${p.id}">✕</button>`:""}</div>`};
+const expRow=(e,btn)=>`<div class="row"><div class="t"><b>${esc(e.n)}</b><small>${esc(e.c)} · ${e.d}</small></div><b>${rp(e.a)}</b>${btn?`<button class="x" data-a="del" data-l="expenses" data-i="${e.id}">✕</button>`:""}</div>`;
+const month=()=>S.expenses.filter(e=>e.d.slice(0,7)==iso(new Date()).slice(0,7));
+const total=()=>month().reduce((s,e)=>s+Number(e.a),0);
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const V={
+dashboard(){const td=S.todos.filter(t=>t.today),dn=td.filter(t=>t.done).length,wm=S.materi.filter(m=>m.s<2),ps=[...S.projects].sort((a,b)=>a.due<b.due?-1:1);
+return head("Dashboard","Ringkasan semua aktivitas kamu")+
+`<div class="stats"><div class="stat"><b>${dn}/${td.length}</b><span>Agenda hari ini selesai</span></div><div class="stat"><b>${S.projects.length}</b><span>Project berjalan</span></div><div class="stat"><b>${wm.length}</b><span>Materi menunggu</span></div><div class="stat"><b>${rp(total())}</b><span>Pengeluaran bulan ini</span></div></div>
+<div class="card"><div class="ch"><h2>Agenda Hari ini</h2><span class="pill ${dn==td.length&&td.length?"":"w"}">${dn==td.length&&td.length?"Semua selesai":(td.length-dn)+" tersisa"}</span></div>
+<div class="beats">${td.map(t=>`<i class="${t.done?"d":""}"></i>`).join("")}</div>${td.map(todoRow).join("")||empty("Belum ada agenda hari ini")}</div>
+<div class="card"><div class="ch"><h2>Waiting List Materi Matkul</h2><a class="more" href="#materi">Lihat semua</a></div>${wm.slice(0,5).map(m=>matRow(m)).join("")||empty("Tidak ada materi menunggu")}</div>
+<div class="g2"><div class="card"><div class="ch"><h2>Project Schedule</h2><a class="more" href="#project">Detail</a></div>${ps.slice(0,3).map(p=>prjRow(p)).join("")||empty("Belum ada project")}</div>
+<div class="card"><div class="ch"><h2>Pengeluaran</h2><a class="more" href="#pengeluaran">Detail</a></div>${S.expenses.slice(-3).reverse().map(e=>expRow(e)).join("")||empty("Belum ada pengeluaran")}</div></div>`},
+"input-todo"(){return head("Input To do List","Tambah tugas baru, otomatis tampil di Dashboard")+`<div class="card"><form class="fg" data-f="todos" data-go="todo"><label>Nama tugas<input type="text" name="t" required></label><label>Catatan<textarea name="note" rows="3"></textarea></label><label>Prioritas<select name="prio"><option>Tinggi</option><option selected>Sedang</option><option>Rendah</option></select></label><label class="ck"><input type="checkbox" name="today" checked>Masukkan ke Agenda Hari ini</label><button>Simpan tugas</button></form></div>`},
+"input-project"(){return head("Input Project","Tambah jadwal project baru")+`<div class="card"><form class="fg" data-f="projects" data-go="project"><label>Nama project<input type="text" name="n" required></label><label>Catatan<textarea name="desc" rows="3"></textarea></label><label>Tanggal mulai<input type="date" name="start"></label><label>Deadline<input type="date" name="due" required></label><label>Progres saat ini (%)<input type="number" name="pg" min="0" max="100" value="0"></label><button>Simpan project</button></form></div>`},
+"input-materi"(){return head("Input Materi","Tambah materi matkul ke waiting list")+`<div class="card"><form class="fg" data-f="materi" data-go="materi"><label>Mata kuliah<input type="text" name="mk" required></label><label>Topik materi<input type="text" name="tp" required></label><label>Status<select name="s"><option value="0">Menunggu</option><option value="1">Dikerjakan</option><option value="2">Selesai</option></select></label><label>Tenggat (opsional)<input type="date" name="due"></label><label>Catatan atau link (opsional)<textarea name="note" rows="3"></textarea></label><button>Simpan materi</button></form></div>`},
+todo(){return head("To do List","Semua tugas yang perlu dilakukan")+`<div class="card"><div class="ch"><h2>Semua tugas</h2><a class="btn" href="#input-todo">+ Tambah tugas</a></div>${S.todos.map(todoRow).join("")||empty("Belum ada tugas")}</div>`},
+project(){return head("Project Schedule","Jadwal dan progres project")+`<div class="card"><div class="ch"><h2>Semua project</h2><a class="btn" href="#input-project">+ Tambah project</a></div>${[...S.projects].sort((a,b)=>a.due<b.due?-1:1).map(p=>prjRow(p,1)).join("")||empty("Belum ada project")}</div>`},
+pengeluaran(){return head("Pengeluaran","Catatan pengeluaran bulan ini: "+rp(total()))+`<div class="card"><form data-f="expenses"><input type="text" name="n" placeholder="Keterangan" required><input type="number" name="a" min="0" placeholder="Jumlah (Rp)" required><select name="c"><option>Makan</option><option>Transport</option><option>Kebutuhan</option><option>Kuliah</option><option>Lainnya</option></select><button>Tambah</button></form>${[...S.expenses].reverse().map(e=>expRow(e,1)).join("")||empty("Belum ada pengeluaran")}</div>`},
+materi(){return head("List Materi","Materi matkul yang menunggu dikerjakan")+`<div class="card"><div class="ch"><h2>Semua materi</h2><a class="btn" href="#input-materi">+ Tambah materi</a></div>${S.materi.map(m=>matRow(m,1)).join("")||empty("Belum ada materi")}</div>`}};
+const NAV=[["dashboard","📊","Dashboard"],["todo","✅","To do List"],["project","🗓️","Project Schedule"],["pengeluaran","💸","Pengeluaran"],["materi","📚","List Materi"],["input-todo","","Input To do List"],["input-project","","Input Project"],["input-materi","","Input Materi"]];
+function render(){const h=(location.hash||"#dashboard").slice(1),v=V[h]?h:"dashboard";
+$("#nav").innerHTML=NAV.map(n=>(n[0]=="input-todo"?'<div class="grp">Input Data</div>':"")+`<a href="#${n[0]}" class="${n[0]==v?"on":""}">${n[2]}</a>`).join("");$("#app").innerHTML=V[v]()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=b.dataset.i;
+if(a=="tg"){const t=S.todos.find(x=>x.id==i);t.done=t.done?0:1}
+if(a=="del")S[b.dataset.l]=S[b.dataset.l].filter(x=>x.id!=i);
+if(a=="cy"){const m=S.materi.find(x=>x.id==i);m.s=(m.s+1)%3}
+save();render()});
+document.addEventListener("submit",e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),id=uid();
+if(f=="todos")S.todos.push({id,t:d.t,note:d.note||"",prio:d.prio||"Sedang",today:d.today?1:0,done:0});
+if(f=="projects")S.projects.push({id,n:d.n,desc:d.desc||"",start:d.start||"",due:d.due,pg:Math.min(100,Math.max(0,+d.pg||0))});
+if(f=="expenses")S.expenses.push({id,n:d.n,a:+d.a,c:d.c,d:iso(new Date())});
+if(f=="materi")S.materi.push({id,mk:d.mk,tp:d.tp,s:+d.s||0,due:d.due||"",note:d.note||""});
+save();if(e.target.dataset.go)location.hash=e.target.dataset.go;else render()});
+addEventListener("hashchange",render);render();
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pengeluaran · Beta Fish</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/pages/pengeluaran.js"></script>
+</head>
+<body data-page="pengeluaran">
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <h1>Pengeluaran</h1>
+    <p class="sub">Total pengeluaran bulan ini: <b id="month-total">…</b></p>
+    <div id="notice" aria-live="polite"></div>
+    <section class="card" id="content">
+      <form id="expense-form" class="inline" novalidate>
+        <label class="inline-field">
+          <span class="sr-only">Keterangan</span>
+          <input type="text" name="item" placeholder="Keterangan" required maxlength="200" autocomplete="off">
+        </label>
+        <label class="inline-field">
+          <span class="sr-only">Jumlah (Rp)</span>
+          <input type="number" name="amount" placeholder="Jumlah (Rp)" required min="0" step="1" inputmode="numeric">
+        </label>
+        <label class="inline-field">
+          <span class="sr-only">Kategori</span>
+          <select name="category">
+            <option>Makan</option>
+            <option>Transport</option>
+            <option>Kebutuhan</option>
+            <option>Kuliah</option>
+            <option>Lainnya</option>
+          </select>
+        </label>
+        <button type="submit">Tambah</button>
+      </form>
+      <div id="list"><p class="loading">Memuat...</p></div>
+    </section>
+  </main>
+</body>
+</html>

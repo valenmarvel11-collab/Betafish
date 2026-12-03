@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Input To do List · Beta Fish</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/pages/input-todo.js"></script>
+</head>
+<body data-page="input-todo">
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <h1>Input To do List</h1>
+    <p class="sub">Tambah tugas baru. Tugas yang masuk Agenda Hari ini tampil di Dashboard.</p>
+    <div id="notice" aria-live="polite"></div>
+    <section class="card" id="content">
+      <form id="todo-form" class="fg" novalidate>
+        <label>Nama tugas
+          <input type="text" name="title" required maxlength="200">
+        </label>
+        <label>Catatan <span class="hint">(opsional)</span>
+          <textarea name="note" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label>Prioritas
+          <select name="priority">
+            <option>Tinggi</option>
+            <option selected>Sedang</option>
+            <option>Rendah</option>
+          </select>
+        </label>
+        <label class="ck">
+          <input type="checkbox" name="is_today" checked>
+          Masukkan ke Agenda Hari ini
+        </label>
+        <button type="submit">Simpan tugas</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

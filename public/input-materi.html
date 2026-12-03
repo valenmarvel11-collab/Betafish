@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Input Materi · Beta Fish</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/pages/input-materi.js"></script>
+</head>
+<body data-page="input-materi">
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <h1>Input Materi</h1>
+    <p class="sub">Tambah materi mata kuliah ke waiting list</p>
+    <div id="notice" aria-live="polite"></div>
+    <section class="card" id="content">
+      <form id="materi-form" class="fg" novalidate>
+        <label>Mata kuliah
+          <input type="text" name="course" required maxlength="120">
+        </label>
+        <label>Topik materi
+          <input type="text" name="topic" required maxlength="200">
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="0" selected>Menunggu</option>
+            <option value="1">Dikerjakan</option>
+            <option value="2">Selesai</option>
+          </select>
+        </label>
+        <label>Tenggat <span class="hint">(opsional)</span>
+          <input type="date" name="due_date">
+        </label>
+        <label>Catatan atau link <span class="hint">(opsional)</span>
+          <textarea name="note" rows="3" maxlength="2000"></textarea>
+        </label>
+        <button type="submit">Simpan materi</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
